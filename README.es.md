@@ -60,6 +60,8 @@ Usa el pase rápido cuando el equipo tiene minutos, no días, para elegir qué c
 3. **Lee el veredicto.** `REJECTED` significa cambiar de idea ahora; `PIVOT` significa ejecutar el experimento más pequeño o acotar la demo primero; `APPROVED` requiere un MVP concreto y evidencia `partial` o `validated`.
 4. **Si sigues adelante, construye solo el MVP.** Respeta el MVP de una sola demo, los criterios de salida y la lista de **lo que NO se va a construir**. Pide guardar el artefacto en `specs/idea-eval.md` si el equipo quiere un registro.
 
+Ejemplo resuelto: [`examples/003-hackathon/`](examples/003-hackathon/idea.md) ejecuta el pase rápido sobre un menú QR offline-first para food trucks (ficticio) y se detiene tras la pregunta 2 con `PIVOT`.
+
 Esto es una recomendación de alcance y de seguir / pivotar / no construir, no investigación de mercado ni una garantía de que la demo funcione o gane.
 
 ## Míralo en acción

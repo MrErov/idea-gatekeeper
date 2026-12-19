@@ -60,6 +60,8 @@ Use the fast pass when the team has minutes, not days, to choose what to build. 
 3. **Read the verdict.** `REJECTED` means change the idea now; `PIVOT` means run the smallest experiment or narrow the demo first; `APPROVED` requires a concrete MVP and `partial` or `validated` evidence.
 4. **If you proceed, build only the MVP.** Respect the one-demo MVP, the exit criteria, and the **What will NOT be built** list. Ask to save the artifact to `specs/idea-eval.md` if the team wants a record.
 
+Worked example: [`examples/003-hackathon/`](examples/003-hackathon/idea.md) runs the fast pass on an offline-first QR menu for food trucks (fictional) and stops after question 2 with `PIVOT`.
+
 This is a scoping and go/no-go recommendation, not market research or a guarantee that the demo will work or win.
 
 ## See it work
