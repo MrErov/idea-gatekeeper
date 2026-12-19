@@ -4,6 +4,7 @@ All notable changes to Idea Gatekeeper are documented in this file.
 
 ## [Unreleased]
 
+- Added `version: 0.1.0` to `SKILL.md` frontmatter and documented OpenCode skill discovery and manual installation in `CONTRIBUTING.md` (no central registry or `opencode skill install` command exists as of OpenCode 1.19.5).
 - Repository topics, dedicated 1280×640 social preview source (`readme/assets/social-preview.svg`), and a dynamic release badge in `README.md` and `README.es.md`.
 - Hackathon fast-pass recipe and verified `git clone` command in `README.md` and `README.es.md`.
 

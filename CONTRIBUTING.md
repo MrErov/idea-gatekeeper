@@ -22,6 +22,18 @@ Open an issue first with:
 
 Small clarifications and typo fixes can go straight to a PR.
 
+## OpenCode installation and discovery
+
+OpenCode has no central skill registry or `opencode skill install` command as of version 1.19.5. It discovers skills from local folders and, optionally, HTTP catalogs configured in `opencode.json`/`opencode.jsonc`; see the [OpenCode skills documentation](https://opencode.ai/docs/skills/).
+
+- **Global install:** copy this repository folder to `~/.config/opencode/skills/idea-gatekeeper`.
+- **Project install:** copy it to `.opencode/skills/idea-gatekeeper` inside the target project.
+- **Verify discovery:** run `opencode debug skill` and confirm `idea-gatekeeper` is listed.
+- **Compatibility paths:** OpenCode also scans `~/.claude/skills` and `~/.agents/skills`.
+- **HTTP catalog:** host an `index.json` with a `skills` entry for `idea-gatekeeper` and point the `skills` configuration at its base URL; increment the catalog entry `version` when the files change. `SKILL.md` carries `version: 0.1.0` for portability.
+
+Keep the folder name and the `name` frontmatter aligned (`idea-gatekeeper`); the ID is derived from the path.
+
 ## License
 
 By contributing, you agree that your contributions are licensed under the MIT License.

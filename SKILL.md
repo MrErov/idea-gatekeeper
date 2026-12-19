@@ -1,5 +1,6 @@
 ---
 name: idea-gatekeeper
+version: 0.1.0
 description: Pre-flight validation for business ideas, hackathon projects, new repositories, and new features before spending tokens or code. Use when the user wants to decide whether an idea deserves to be built, needs critical questions, an MVP cut, or a structured APPROVED / PIVOT / REJECTED verdict.
 ---
 
@@ -7,7 +8,7 @@ description: Pre-flight validation for business ideas, hackathon projects, new r
 
 A pre-flight gate for ideas. Evaluate the idea, not the implementation.
 
-**Scope:** decide whether an idea deserves to be built and what the smallest test is. It does **not** write code, specs, tests, or commits. It does **not** replace Keel Nav Phase 1b (Goldfish Audit), which reviews a spec against the repository.
+**Scope:** decide whether an idea deserves to be built and what the smallest test is. It does **not** write code, specs, tests, or commits. It does **not** replace Keel Nav's Goldfish Audit (Phase 1), which reviews a spec against the repository.
 
 ## When to Use
 
