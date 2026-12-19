@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="301.221" viewBox="0 0 1200 301.221" data-theme="light" data-layout-contract="readable-v2" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-preset="editorial" data-quality-profile="showcase">
+<style>
+
+svg {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Noto Sans Mono CJK SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', monospace;
+}
+
+.c-grid {
+  stroke: #d8d0c2;
+  fill: none;
+}
+
+.c-mask {
+  fill: #fbf8f1;
+  stroke: none;
+}
+
+.c-lane-rule {
+  stroke: #b8aa94;
+  fill: none;
+  opacity: 0.7;
+}
+
+.c-lane-wash {
+  fill: rgba(229, 221, 207, 0.42);
+  stroke: none;
+}
+
+.c-frontend {
+  fill: rgba(31, 117, 126, 0.09);
+  stroke: #287e84;
+}
+
+.c-backend {
+  fill: rgba(42, 119, 75, 0.09);
+  stroke: #397b53;
+}
+
+.c-database {
+  fill: rgba(105, 75, 130, 0.09);
+  stroke: #765d86;
+}
+
+.c-cloud {
+  fill: rgba(157, 103, 31, 0.1);
+  stroke: #9a671f;
+}
+
+.c-security {
+  fill: rgba(153, 58, 52, 0.09);
+  stroke: #9e463f;
+}
+
+.c-messagebus {
+  fill: rgba(182, 70, 27, 0.09);
+  stroke: #ad4b25;
+}
+
+.c-external {
+  fill: rgba(101, 91, 75, 0.09);
+  stroke: #746b5e;
+}
+
+.t-primary {
+  fill: #242018;
+}
+
+.t-muted {
+  fill: #6f6658;
+}
+
+.t-dim {
+  fill: #a09788;
+}
+
+.t-frontend {
+  fill: #287e84;
+}
+
+.t-backend {
+  fill: #397b53;
+}
+
+.t-database {
+  fill: #765d86;
+}
+
+.t-cloud {
+  fill: #9a671f;
+}
+
+.t-security {
+  fill: #9e463f;
+}
+
+.t-messagebus {
+  fill: #ad4b25;
+}
+
+.t-external {
+  fill: #746b5e;
+}
+
+.t-edge-default {
+  fill: #8a806f;
+}
+
+.t-edge-emphasis {
+  fill: #bb4c23;
+}
+
+.t-edge-security {
+  fill: #9e463f;
+}
+
+.t-edge-dashed {
+  fill: #765d86;
+}
+
+svg .semantic-sigil {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.76;
+}
+
+svg .semantic-sigil > * {
+  vector-effect: non-scaling-stroke;
+}
+
+svg .semantic-sigil .sigil-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+svg .s-frontend {
+  color: #287e84;
+}
+
+svg .s-backend {
+  color: #397b53;
+}
+
+svg .s-database {
+  color: #765d86;
+}
+
+svg .s-cloud {
+  color: #9a671f;
+}
+
+svg .s-security {
+  color: #9e463f;
+}
+
+svg .s-messagebus {
+  color: #ad4b25;
+}
+
+svg .s-external {
+  color: #746b5e;
+}
+
+svg .brand-mark-badge {
+  fill: #fff;
+  stroke: none;
+}
+
+svg .brand-mark-frame {
+  fill: none;
+  stroke: #cbd5e1;
+  stroke-width: 0.8;
+  vector-effect: non-scaling-stroke;
+}
+
+svg .brand-mark-fallback {
+  fill: none;
+  stroke: #475569;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+svg[data-preset="blueprint"] .brand-mark-badge,
+svg[data-preset="blueprint"] .brand-mark-frame {
+  rx: 1px;
+}
+
+svg [data-detail-anchor] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.a-default {
+  stroke: #8a806f;
+  fill: none;
+}
+
+.a-emphasis {
+  stroke: #bb4c23;
+  fill: none;
+}
+
+.a-security {
+  stroke: #9e463f;
+  fill: none;
+  stroke-dasharray: 5,5;
+}
+
+.a-dashed {
+  stroke: #765d86;
+  fill: none;
+  stroke-dasharray: 4,4;
+}
+
+.m-default {
+  fill: #8a806f;
+}
+
+.m-emphasis {
+  fill: #bb4c23;
+}
+
+.m-security {
+  fill: #9e463f;
+}
+
+.m-dashed {
+  fill: #765d86;
+}
+
+svg [data-node-id] > .c-mask {
+  fill-opacity: 1;
+}
+
+svg[data-preset="editorial"] .c-grid {
+  stroke-dasharray: 1 4;
+  opacity: 0.48;
+}
+
+svg[data-preset="editorial"] .c-region {
+  fill: rgba(251, 191, 36, 0.05);
+  stroke-dasharray: 9 4;
+}
+
+svg[data-preset="blueprint"] .c-grid {
+  stroke-dasharray: 1 3;
+  opacity: 0.78;
+}
+
+svg[data-preset="blueprint"] .c-region {
+  fill: rgba(251, 191, 36, 0.05);
+  stroke-dasharray: 12 4 2 4;
+}
+
+svg[data-preset="blueprint"] .c-security-group,
+svg[data-preset="blueprint"] .c-lane {
+  stroke-dasharray: 7 3;
+}
+
+.c-security-group {
+  fill: transparent;
+  stroke: #9e463f;
+  stroke-dasharray: 4,4;
+}
+
+.c-region {
+  fill: rgba(251, 191, 36, 0.05);
+  stroke: #9a671f;
+  stroke-dasharray: 8,4;
+}
+
+.c-lane {
+  fill: rgba(229, 221, 207, 0.42);
+  stroke: #b8aa94;
+  stroke-dasharray: 6,6;
+}
+</style>
+<metadata id="readmex-source-evidence">{&quot;schemaVersion&quot;:2,&quot;verified&quot;:true,&quot;repository&quot;:{&quot;mode&quot;:&quot;working-tree&quot;,&quot;label&quot;:&quot;Current working tree&quot;,&quot;linkMode&quot;:&quot;local-only&quot;},&quot;referenceCount&quot;:4,&quot;nodes&quot;:{&quot;critic&quot;:[{&quot;path&quot;:&quot;CRITIC.md&quot;,&quot;line&quot;:5,&quot;endLine&quot;:22,&quot;label&quot;:&quot;Kill assumption and questions&quot;,&quot;sha256&quot;:&quot;ac6d0d3fe08d62c96c482a83efa6801515c647009beca83f03e5857b0a4f39ce&quot;}],&quot;architect&quot;:[{&quot;path&quot;:&quot;ARCHITECT.md&quot;,&quot;line&quot;:15,&quot;endLine&quot;:35,&quot;label&quot;:&quot;MVP and exits&quot;,&quot;sha256&quot;:&quot;b6c56f25e9c884676981b2083cda6889b83d66611f290e3ffb392bf79f319d2e&quot;}],&quot;scorecard&quot;:[{&quot;path&quot;:&quot;SCORECARD.md&quot;,&quot;line&quot;:5,&quot;endLine&quot;:18,&quot;label&quot;:&quot;Frontmatter contract&quot;,&quot;sha256&quot;:&quot;c477fa51bc0096091e7e3144b198593dae3ba9947b535881fc77b9a4d1706255&quot;}],&quot;artifact&quot;:[{&quot;path&quot;:&quot;SKILL.md&quot;,&quot;line&quot;:59,&quot;endLine&quot;:63,&quot;label&quot;:&quot;Deliver artifact&quot;,&quot;sha256&quot;:&quot;f286f36fc0fd0d1360a73decae30425e364c561c3a2e176a84861cd4f3d0f605&quot;}]}}</metadata>
+<rect width="1200" height="301.221" fill="#f2eee5"/>
+<g id="diagram-content" transform="scale(0.8141112618724559)">
+        <title id="archify-diagram-title">Idea Gatekeeper: from idea to verdict</title>
+        <desc id="archify-diagram-description">Three gates and one YAML artifact</desc>
+        <!-- Definitions -->
+        <defs>
+          <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-default" />
+          </marker>
+          <marker id="arrowhead-emphasis" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-emphasis" />
+          </marker>
+          <marker id="arrowhead-security" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-security" />
+          </marker>
+          <marker id="arrowhead-dashed" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-dashed" />
+          </marker>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" class="c-grid" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+
+        <!-- Background Grid -->
+        <rect width="100%" height="100%" fill="url(#grid)" />
+
+        <!-- Swimlanes -->
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-0" x="40" y="52" width="1418" height="194" rx="10" class="c-lane" stroke-width="1"/>
+        <text x="54" y="84" class="t-dim" font-size="28" font-weight="600">01 / Pre-flight gate</text>
+
+        <!-- Phase headers -->
+
+
+        <!-- Workflow groups -->
+
+
+        <!-- Edge paths -->
+        <path data-edge-from="critic" data-edge-to="architect" data-edge-key="0" data-edge-id="e1" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="370,172;430,172" d="M 370 172 L 430 172" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="architect" data-edge-to="scorecard" data-edge-key="1" data-edge-id="e2" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="730,172;790,172" d="M 730 172 L 790 172" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="scorecard" data-edge-to="artifact" data-edge-key="2" data-edge-id="e3" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="1090,172;1150,172" d="M 1090 172 L 1150 172" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+
+        <!-- Nodes -->
+        <g id="node-critic" data-node-id="critic" data-node-label="CRITIC" aria-label="Focus CRITIC, Kill assumption, Pre-flight gate" data-node-kind="security" data-node-sublabel="Kill assumption" data-node-context="Pre-flight gate">
+          <title>CRITIC · Kill assumption · Pre-flight gate</title>
+          <rect x="70" y="102" width="300" height="140" rx="6" class="c-mask"/>
+          <rect x="70" y="102" width="300" height="140" rx="6" class="c-security" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(76 108) scale(0.6875)">
+            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
+            <path d="m5.8 8 1.5 1.5 3-3"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="220" y="157" class="t-primary" font-size="40" font-weight="600" text-anchor="middle">CRITIC</text>
+          <text data-detail="context" x="220" y="194" class="t-muted" font-size="28" text-anchor="middle">Kill assumption</text>
+        </g>
+
+        <g id="node-architect" data-node-id="architect" data-node-label="ARCHITECT" aria-label="Focus ARCHITECT, MVP + non-goals, Pre-flight gate" data-node-kind="backend" data-node-sublabel="MVP + non-goals" data-node-context="Pre-flight gate">
+          <title>ARCHITECT · MVP + non-goals · Pre-flight gate</title>
+          <rect x="430" y="102" width="300" height="140" rx="6" class="c-mask"/>
+          <rect x="430" y="102" width="300" height="140" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(436 108) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="580" y="157" class="t-primary" font-size="40" font-weight="600" text-anchor="middle">ARCHITECT</text>
+          <text data-detail="context" x="580" y="194" class="t-muted" font-size="28" text-anchor="middle">MVP + non-goals</text>
+        </g>
+
+        <g id="node-scorecard" data-node-id="scorecard" data-node-label="SCORECARD" aria-label="Focus SCORECARD, YAML verdict, Pre-flight gate" data-node-kind="database" data-node-sublabel="YAML verdict" data-node-context="Pre-flight gate">
+          <title>SCORECARD · YAML verdict · Pre-flight gate</title>
+          <rect x="790" y="102" width="300" height="140" rx="6" class="c-mask"/>
+          <rect x="790" y="102" width="300" height="140" rx="6" class="c-database" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(796 108) scale(0.6875)">
+            <ellipse cx="8" cy="4" rx="5" ry="2"/>
+            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="940" y="157" class="t-primary" font-size="40" font-weight="600" text-anchor="middle">SCORECARD</text>
+          <text data-detail="context" x="940" y="194" class="t-muted" font-size="28" text-anchor="middle">YAML verdict</text>
+        </g>
+
+        <g id="node-artifact" data-node-id="artifact" data-node-label="Artifact" aria-label="Focus Artifact, idea-eval.md, Pre-flight gate" data-node-kind="cloud" data-node-sublabel="idea-eval.md" data-node-context="Pre-flight gate">
+          <title>Artifact · idea-eval.md · Pre-flight gate</title>
+          <rect x="1150" y="102" width="300" height="140" rx="6" class="c-mask"/>
+          <rect x="1150" y="102" width="300" height="140" rx="6" class="c-cloud" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(1156 108) scale(0.6875)">
+            <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="1300" y="157" class="t-primary" font-size="40" font-weight="600" text-anchor="middle">Artifact</text>
+          <text data-detail="context" x="1300" y="194" class="t-muted" font-size="28" text-anchor="middle">idea-eval.md</text>
+        </g>
+
+        <!-- Edge labels -->
+
+
+
+
+        <!-- Legend -->
+
+      
+</g>
+</svg>

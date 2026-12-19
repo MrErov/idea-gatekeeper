@@ -1,0 +1,17 @@
+# Changelog
+
+All notable changes to Idea Gatekeeper are documented in this file.
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-18
+
+### Added
+
+- Initial release: pure-Markdown pre-flight idea evaluation skill with `business` and `repo` modes, a hackathon fast pass, adversarial CRITIC questions, a pragmatic MVP cut, and a YAML scorecard.
+- Mandatory frontmatter contract: `phase: -1-idea-eval`, `mode`, `status`, `viability_score`, `overengineering_risk`, `mvp_ready`, `evidence_level`.
+- Separation of potential (`viability_score`) from confidence (`evidence_level`); `APPROVED` requires `mvp_ready: true` and `partial` or `validated` evidence.
+- Fast-exit rule in `CRITIC.md`: stop asking once the kill assumption is confirmed.
+- `AGENTS.md` output contract for downstream agents (documentation only; no automatic gate).
+- Optional input template and two illustrative examples: `001-business` (`PIVOT`, assumptions) and `002-repo` (`APPROVED`, partial evidence).
+- Markdownlint configuration and CI workflow.
