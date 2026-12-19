@@ -31,7 +31,7 @@ If solo translators rarely have overdue invoices, or existing invoicing tools al
 | # | Question | Answer | Evidence type |
 | --- | ---------- | -------- | --------------- |
 | 1 | Who exactly has this problem? | Solo translators with recurring clients. The founder is one; no other names yet. | assumed |
-| 2 | What do they do today instead? | Spreadsheets, calendar reminders, or manual WhatsApp and Gmail messages. | assumed |
+| 2 | What do they do today instead — and does an existing product already solve it? | Spreadsheets, calendar reminders, or manual WhatsApp and Gmail messages; some pay for full invoicing suites they barely use. No specific gap confirmed yet. | assumed |
 | 3 | What evidence shows they would pay or switch? | None yet: no interviews, purchase data, or usage. | assumed |
 
 ### Open risks

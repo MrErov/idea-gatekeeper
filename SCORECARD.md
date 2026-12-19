@@ -46,7 +46,7 @@ evidence_level: partial
 
 - **APPROVED** — the problem and user are credible; the kill assumption is not confirmed; the MVP is concrete; no simpler existing solution covers it. Requires `mvp_ready: true` and `evidence_level` of `partial` or `validated`.
 - **PIVOT** — the problem may be real, but the approach, user, scope, or evidence is insufficient. The immediate next step is the smallest experiment in ARCHITECT; re-run after it. This is the maximum verdict when `evidence_level: assumptions`.
-- **REJECTED** — the kill assumption is confirmed, there is no compelling problem, or a simpler alternative already solves it. Do not build; reopen only with new evidence.
+- **REJECTED** — the kill assumption is confirmed, there is no compelling problem, or a simpler alternative or an existing product already solves it for the target users. Do not build; reopen only with new evidence.
 
 ### Consistency Rules
 

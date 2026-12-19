@@ -31,7 +31,7 @@ Food-truck owners do not adopt tools that require constant internet access; if t
 | # | Question | Answer | Evidence type |
 | --- | ---------- | -------- | --------------- |
 | 1 | Who exactly has this problem? | Small food-truck owners at outdoor markets with daily menu changes. The team knows one owner; no others interviewed. | assumed |
-| 2 | What do they do today instead? | Printed boards and social posts. The owner says they will not rely on a tool that needs signal during service, and updating is rewritten by hand. This confirms the kill assumption for a cloud-only menu. | assumed |
+| 2 | What do they do today instead — and does an existing product already solve it? | Printed boards and social posts; existing QR-menu products were not checked in the 10-minute pass. The owner says they will not rely on a tool that needs signal during service, and updating is rewritten by hand. This confirms the kill assumption for a cloud-only menu. | assumed |
 | 3 | What evidence shows they would maintain an offline-first menu? | Not asked — early exit after question 2. No interviews, usage, or commitment. | assumed |
 
 ### Open risks

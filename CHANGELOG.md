@@ -4,6 +4,7 @@ All notable changes to Idea Gatekeeper are documented in this file.
 
 ## [Unreleased]
 
+- `business` mode now asks whether an existing product already solves the problem; added a matching red flag and clarified the `REJECTED` rule for existing solutions.
 - Added Portuguese, French, Japanese, and Simplified Chinese README translations (`README.pt.md`, `README.fr.md`, `README.ja.md`, `README.zh.md`) and a six-language switch row in all READMEs.
 - Improved SVG accessibility in `readme/assets/hero.svg` and `readme/assets/workflow.svg`: `<title>`/`<desc>` labels, system font stacks, and AA text contrast.
 - Added `examples/003-hackathon/` (offline-first QR menu for food trucks, 10-minute fast pass, `PIVOT` on assumptions) and linked it from the hackathon sections of `README.md` and `README.es.md`.

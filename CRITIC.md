@@ -26,7 +26,7 @@ A kill assumption must be falsifiable. "People like saving time" is not; "solo t
 Choose the 3–5 most relevant, in order.
 
 1. **Who exactly has this problem?** Can you name specific people, companies, or a narrow segment? Recommended: at least 5 reachable people you can talk to this week. Disqualifier: "everyone", "small businesses", a segment you cannot reach.
-2. **What do they do today instead?** Status quo, spreadsheet, another tool, manual process. Recommended: a real workaround that costs time or money. Disqualifier: "nothing", and the problem is not painful enough to act on.
+2. **What do they do today instead — and does an existing product already solve it?** Status quo, spreadsheet, another tool, manual process, or a direct competitor. Recommended: a real workaround that costs time or money, plus a specific gap after checking 2–3 existing options. Disqualifier: "nothing", an existing product already covers it and users are satisfied, or the problem is not painful enough to act on.
 3. **What evidence shows they care enough to pay or switch?** Recommended: purchases, spend, waitlists, repeated complaints, usage data. Disqualifier: only opinions or compliments.
 4. **How will you reach the first 5 users, and at what cost?** Recommended: a concrete channel and a time-boxed plan. Disqualifier: abstract distribution, "viral growth", "marketplace luck".
 5. **What is the kill assumption, and what would prove it false cheaply?** Recommended: a falsifiable test you can run before building. Disqualifier: no test can be run without first building the full product.
@@ -45,6 +45,7 @@ Choose the 3–5 most relevant, in order. Inspect the repository read-only first
 
 - Users described as "everyone" or a market nobody can reach.
 - No current alternative or no cost to the status quo.
+- A clone of an existing product with no specific gap, segment, or wedge.
 - Evidence is only the founder's belief or a single anecdote.
 - Solution first, problem second.
 - New subsystem or new repo where config, deletion, or an existing dependency would work.
