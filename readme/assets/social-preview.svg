@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" lang="en" aria-labelledby="idea-gatekeeper-social-title idea-gatekeeper-social-desc">
+  <title id="idea-gatekeeper-social-title">Idea Gatekeeper — social preview</title>
+  <desc id="idea-gatekeeper-social-desc">Social preview card for Idea Gatekeeper, a pure-Markdown pre-flight skill that decides whether an idea deserves to be built. CRITIC, ARCHITECT, and SCORECARD produce a YAML verdict. Example output for 001-business: status PIVOT, viability_score 6, overengineering_risk MEDIUM, mvp_ready true, evidence_level assumptions. Alpha 0.1.0, MIT.</desc>
+
+  <rect width="1280" height="640" rx="28" fill="#FBF8F1"/>
+  <rect x="0.75" y="0.75" width="1278.5" height="638.5" rx="27.25" fill="none" stroke="#D8D0C2" stroke-width="1.5"/>
+
+  <text x="640" y="62" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="600" letter-spacing="1.4" fill="#6F6658">PURE-MARKDOWN PRE-FLIGHT · ALPHA 0.1.0 · MIT</text>
+
+  <text x="640" y="166" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="104" font-weight="800" letter-spacing="-2" fill="#242018">Idea <tspan fill="#287E84">Gatekeeper</tspan></text>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="500">
+    <text x="640" y="224" text-anchor="middle" fill="#242018">Decide whether an idea deserves to be built</text>
+    <text x="640" y="266" text-anchor="middle" fill="#6F6658">— before spending tokens or code.</text>
+  </g>
+
+  <rect x="250" y="294" width="780" height="40" rx="8" fill="#E5DDCF" fill-opacity="0.42"/>
+  <rect x="250" y="300" width="4" height="28" rx="2" fill="#287E84"/>
+  <text x="640" y="321" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="600" fill="#6F6658"><tspan fill="#9E463F">CRITIC</tspan> → <tspan fill="#397B53">ARCHITECT</tspan> → <tspan fill="#765D86">SCORECARD</tspan> → <tspan fill="#9A671F">idea-eval.md</tspan></text>
+
+  <rect x="330" y="358" width="620" height="244" rx="16" fill="#FFFFFF" stroke="#D8D0C2" stroke-width="1.5"/>
+  <rect x="352" y="374" width="10" height="10" rx="2" fill="#BB4C23"/>
+  <text x="372" y="386" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="0.4" fill="#6F6658">EXAMPLE OUTPUT · 001-business</text>
+  <line x1="352" y1="400" x2="928" y2="400" stroke="#E7E0D4" stroke-width="1.2"/>
+
+  <g font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="19" fill="#242018">
+    <text x="356" y="424" fill="#746B5E">---</text>
+    <text x="356" y="445">phase: -1-idea-eval</text>
+    <text x="356" y="466">mode: business</text>
+    <text x="356" y="487"><tspan fill="#6F6658">status:</tspan> <tspan fill="#BB4C23" font-weight="700">PIVOT</tspan></text>
+    <text x="356" y="508">viability_score: 6</text>
+    <text x="356" y="529">overengineering_risk: MEDIUM</text>
+    <text x="356" y="550">mvp_ready: true</text>
+    <text x="356" y="571">evidence_level: assumptions</text>
+    <text x="356" y="592" fill="#746B5E">---</text>
+  </g>
+</svg>
