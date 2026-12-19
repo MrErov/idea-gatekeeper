@@ -27,9 +27,10 @@ It is **not** market research (no web browsing or TAM/SAM/SOM), **not** a spec o
 
 ## Quick start
 
-Idea Gatekeeper is plain Markdown: no runtime, package, or build step. Clone or download this repository, then from the folder that contains it, install it as an OpenCode skill:
+Idea Gatekeeper is plain Markdown: no runtime, package, or build step. Clone the repository (or download it), then from the folder that contains it, install it as an OpenCode skill:
 
 ```bash
+git clone https://github.com/MrErov/idea-gatekeeper.git
 mkdir -p ~/.config/opencode/skills
 cp -r idea-gatekeeper ~/.config/opencode/skills/idea-gatekeeper
 ```
@@ -45,9 +46,20 @@ Use Idea Gatekeeper on this business idea:
 <describe the idea, user, current alternative, evidence, and constraints>
 ```
 
-For a repository feature, use `repo` mode: `Evaluate this feature proposal for this repository with Idea Gatekeeper (repo mode): ...`. For a hackathon or hard deadline, start with `Fast pass: we have 10 minutes at a hackathon. Should we build <idea>?` — 3 questions, a one-demo MVP, and non-goals. Mode is inferred from the request; if it is ambiguous, the skill asks once.
+For a repository feature, use `repo` mode: `Evaluate this feature proposal for this repository with Idea Gatekeeper (repo mode): ...`. For a hackathon or hard deadline, use the fast pass below: 3 questions, a one-demo MVP, and non-goals. Mode is inferred from the request; if it is ambiguous, the skill asks once.
 
 The skill returns the artifact in chat and offers to save it. To write it directly, add: *"Write the artifact to `specs/idea-eval.md`."*
+
+## Hackathon fast pass
+
+Use the fast pass when the team has minutes, not days, to choose what to build. It asks up to 3 critical questions, cuts to a one-demo MVP, and requires a **What will NOT be built** list.
+
+1. **Start with the deadline.** Send: `Fast pass: we have 10 minutes at a hackathon. Should we build <idea>?` The skill states the time box and the kill assumption, then asks one question at a time (at most 3) and stops early if the kill assumption is confirmed.
+2. **Answer with what you know.** Name the specific people with the problem and what they use today. Vague answers count as assumptions, not evidence; if that is all you have, the verdict is capped at `PIVOT` or `REJECTED`.
+3. **Read the verdict.** `REJECTED` means change the idea now; `PIVOT` means run the smallest experiment or narrow the demo first; `APPROVED` requires a concrete MVP and `partial` or `validated` evidence.
+4. **If you proceed, build only the MVP.** Respect the one-demo MVP, the exit criteria, and the **What will NOT be built** list. Ask to save the artifact to `specs/idea-eval.md` if the team wants a record.
+
+This is a scoping and go/no-go recommendation, not market research or a guarantee that the demo will work or win.
 
 ## See it work
 

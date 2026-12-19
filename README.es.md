@@ -27,9 +27,10 @@ Idea Gatekeeper es una skill de pre-evaluación, agnóstica al harness y escrita
 
 ## Inicio rápido
 
-Idea Gatekeeper es Markdown puro: sin runtime, paquetes ni paso de compilación. Clona o descarga este repositorio y, desde la carpeta que lo contiene, instálalo como skill de OpenCode:
+Idea Gatekeeper es Markdown puro: sin runtime, paquetes ni paso de compilación. Clona el repositorio (o descárgalo) y, desde la carpeta que lo contiene, instálalo como skill de OpenCode:
 
 ```bash
+git clone https://github.com/MrErov/idea-gatekeeper.git
 mkdir -p ~/.config/opencode/skills
 cp -r idea-gatekeeper ~/.config/opencode/skills/idea-gatekeeper
 ```
@@ -45,9 +46,20 @@ Usa Idea Gatekeeper con esta idea de negocio:
 <describe la idea, el usuario, la alternativa actual, la evidencia y las restricciones>
 ```
 
-Para una funcionalidad de repositorio, usa el modo `repo`: `Evalúa esta propuesta de funcionalidad para este repositorio con Idea Gatekeeper (modo repo): ...`. Para un hackathon o una fecha límite estricta, empieza con `Pase rápido: tenemos 10 minutos en un hackathon. ¿Deberíamos construir <idea>?` — 3 preguntas, un MVP de una sola demo y no-objetivos. El modo se infiere de la solicitud; si es ambiguo, la skill pregunta una vez.
+Para una funcionalidad de repositorio, usa el modo `repo`: `Evalúa esta propuesta de funcionalidad para este repositorio con Idea Gatekeeper (modo repo): ...`. Para un hackathon o una fecha límite estricta, usa el pase rápido de abajo: 3 preguntas, un MVP de una sola demo y no-objetivos. El modo se infiere de la solicitud; si es ambiguo, la skill pregunta una vez.
 
 La skill devuelve el artefacto en el chat y ofrece guardarlo. Para escribirlo directamente, agrega: *"Escribe el artefacto en `specs/idea-eval.md`."*
+
+## Pase rápido para hackatones
+
+Usa el pase rápido cuando el equipo tiene minutos, no días, para elegir qué construir. Hace como máximo 3 preguntas críticas, recorta hasta un MVP de una sola demo y exige una lista de **lo que NO se va a construir**.
+
+1. **Empieza por la fecha límite.** Envía: `Pase rápido: tenemos 10 minutos en un hackathon. ¿Deberíamos construir <idea>?` La skill indica el límite de tiempo y la suposición letal, luego hace una pregunta a la vez (como máximo 3) y se detiene temprano si la suposición letal se confirma.
+2. **Responde con lo que sabes.** Nombra a las personas concretas con el problema y qué usan hoy. Las respuestas vagas cuentan como suposiciones, no como evidencia; si es todo lo que tienes, el veredicto queda limitado a `PIVOT` o `REJECTED`.
+3. **Lee el veredicto.** `REJECTED` significa cambiar de idea ahora; `PIVOT` significa ejecutar el experimento más pequeño o acotar la demo primero; `APPROVED` requiere un MVP concreto y evidencia `partial` o `validated`.
+4. **Si sigues adelante, construye solo el MVP.** Respeta el MVP de una sola demo, los criterios de salida y la lista de **lo que NO se va a construir**. Pide guardar el artefacto en `specs/idea-eval.md` si el equipo quiere un registro.
+
+Esto es una recomendación de alcance y de seguir / pivotar / no construir, no investigación de mercado ni una garantía de que la demo funcione o gane.
 
 ## Míralo en acción
 

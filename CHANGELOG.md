@@ -4,6 +4,8 @@ All notable changes to Idea Gatekeeper are documented in this file.
 
 ## [Unreleased]
 
+- Hackathon fast-pass recipe and verified `git clone` command in `README.md` and `README.es.md`.
+
 ## [0.1.0] - 2026-12-18
 
 ### Added
