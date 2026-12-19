@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="301.221" viewBox="0 0 1200 301.221" data-theme="light" data-layout-contract="readable-v2" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-preset="editorial" data-quality-profile="showcase">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="301.221" viewBox="0 0 1200 301.221" data-theme="light" data-layout-contract="readable-v2" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-preset="editorial" data-quality-profile="showcase">
+<title id="archify-diagram-title">Idea Gatekeeper: from idea to verdict</title>
+<desc id="archify-diagram-description">A left-to-right pre-flight workflow: CRITIC (kill assumption) → ARCHITECT (MVP + non-goals) → SCORECARD (YAML verdict) → Artifact (idea-eval.md).</desc>
 <style>
 
 svg {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Noto Sans Mono CJK SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Noto Sans Mono CJK SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', monospace;
 }
 
 .c-grid {
@@ -29,7 +31,7 @@ svg {
 
 .c-frontend {
   fill: rgba(31, 117, 126, 0.09);
-  stroke: #287e84;
+  stroke: #267b81;
 }
 
 .c-backend {
@@ -71,15 +73,15 @@ svg {
 }
 
 .t-dim {
-  fill: #a09788;
+  fill: #6a6155;
 }
 
 .t-frontend {
-  fill: #287e84;
+  fill: #267b81;
 }
 
 .t-backend {
-  fill: #397b53;
+  fill: #35744d;
 }
 
 .t-database {
@@ -87,7 +89,7 @@ svg {
 }
 
 .t-cloud {
-  fill: #9a671f;
+  fill: #8f5e1b;
 }
 
 .t-security {
@@ -99,7 +101,7 @@ svg {
 }
 
 .t-external {
-  fill: #746b5e;
+  fill: #6a6155;
 }
 
 .t-edge-default {
@@ -137,7 +139,7 @@ svg .semantic-sigil .sigil-fill {
 }
 
 svg .s-frontend {
-  color: #287e84;
+  color: #267b81;
 }
 
 svg .s-backend {
@@ -282,8 +284,6 @@ svg[data-preset="blueprint"] .c-lane {
 <metadata id="readmex-source-evidence">{&quot;schemaVersion&quot;:2,&quot;verified&quot;:true,&quot;repository&quot;:{&quot;mode&quot;:&quot;working-tree&quot;,&quot;label&quot;:&quot;Current working tree&quot;,&quot;linkMode&quot;:&quot;local-only&quot;},&quot;referenceCount&quot;:4,&quot;nodes&quot;:{&quot;critic&quot;:[{&quot;path&quot;:&quot;CRITIC.md&quot;,&quot;line&quot;:5,&quot;endLine&quot;:22,&quot;label&quot;:&quot;Kill assumption and questions&quot;,&quot;sha256&quot;:&quot;ac6d0d3fe08d62c96c482a83efa6801515c647009beca83f03e5857b0a4f39ce&quot;}],&quot;architect&quot;:[{&quot;path&quot;:&quot;ARCHITECT.md&quot;,&quot;line&quot;:15,&quot;endLine&quot;:35,&quot;label&quot;:&quot;MVP and exits&quot;,&quot;sha256&quot;:&quot;b6c56f25e9c884676981b2083cda6889b83d66611f290e3ffb392bf79f319d2e&quot;}],&quot;scorecard&quot;:[{&quot;path&quot;:&quot;SCORECARD.md&quot;,&quot;line&quot;:5,&quot;endLine&quot;:18,&quot;label&quot;:&quot;Frontmatter contract&quot;,&quot;sha256&quot;:&quot;c477fa51bc0096091e7e3144b198593dae3ba9947b535881fc77b9a4d1706255&quot;}],&quot;artifact&quot;:[{&quot;path&quot;:&quot;SKILL.md&quot;,&quot;line&quot;:59,&quot;endLine&quot;:63,&quot;label&quot;:&quot;Deliver artifact&quot;,&quot;sha256&quot;:&quot;f286f36fc0fd0d1360a73decae30425e364c561c3a2e176a84861cd4f3d0f605&quot;}]}}</metadata>
 <rect width="1200" height="301.221" fill="#f2eee5"/>
 <g id="diagram-content" transform="scale(0.8141112618724559)">
-        <title id="archify-diagram-title">Idea Gatekeeper: from idea to verdict</title>
-        <desc id="archify-diagram-description">Three gates and one YAML artifact</desc>
         <!-- Definitions -->
         <defs>
           <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
