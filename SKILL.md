@@ -21,7 +21,7 @@ Do not use it to review an existing spec (use the Goldfish Audit), to review cod
 
 ## Modes
 
-Detect the mode from the request. If it is ambiguous, ask once.
+Detect the mode from the request. If it is ambiguous, ask once. In a non-interactive run, state the assumed mode as an open risk instead of blocking.
 
 | Mode | Use when | Question source |
 | ------ | ---------- | ----------------- |
@@ -36,6 +36,7 @@ Follow these steps in order. Read `CRITIC.md`, `ARCHITECT.md`, and `SCORECARD.md
 
 1. **Collect input and evidence.**
    - Read the idea from the prompt or a provided file.
+   - If the user provides supporting materials (notes, exports, links, or files), read them read-only and cite what they show. Do not browse the web to find evidence.
    - In `repo` mode, inspect the target repository read-only before asking questions: existing code, dependencies, issues, docs, and recent commits. Cite file paths or names.
    - If no idea is provided, ask for it in one question. Do not invent one.
    - Label anything you could not verify as an assumption.
@@ -43,7 +44,7 @@ Follow these steps in order. Read `CRITIC.md`, `ARCHITECT.md`, and `SCORECARD.md
 2. **Run CRITIC (`CRITIC.md`).**
    - State the **kill assumption** in one sentence: the assumption that, if false, kills the idea.
    - Ask one question at a time with a recommended answer and the likely disqualifier behind it. Never dump the whole questionnaire.
-   - Stop asking as soon as the kill assumption is confirmed or the answer leaves no viable path. Propose `REJECTED` or `PIVOT` immediately; do not ask the remaining questions.
+   - Stop asking as soon as the kill assumption is confirmed or the answer leaves no viable path. Propose `REJECTED` or `PIVOT` immediately; do not ask the remaining questions. An early exit still produces the complete artifact, with unanswered questions recorded as open risks.
    - Ask at most 5 questions (3 in fast pass). A vague answer ("everyone", "I don't know") is recorded as an unvalidated assumption, not as evidence.
    - In a non-interactive run, list the unanswered questions as open risks instead of blocking.
 

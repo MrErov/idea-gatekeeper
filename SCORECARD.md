@@ -55,6 +55,7 @@ evidence_level: partial
 3. `status: REJECTED` → `mvp_ready` is normally `false`; set it to `false` unless a concrete MVP cut is still worth recording.
 4. A high `viability_score` never overrides low evidence or `mvp_ready: false`.
 5. `overengineering_risk` is informative, not an automatic veto; if it is `HIGH`, the ARCHITECT non-goals must show the scope cut.
+6. An early exit (the kill assumption is confirmed in question 1 or 2) still emits the complete artifact with `PIVOT` or `REJECTED`; unanswered questions are recorded as open risks.
 
 ## Artifact Body Template
 
