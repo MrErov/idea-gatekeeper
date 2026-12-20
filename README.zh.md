@@ -24,6 +24,8 @@ Idea Gatekeeper 是一个不依赖特定 harness、纯 Markdown 的预检技能�
 
 **状态：alpha `0.1.0`。** 这是一个小型个人技能，不是托管服务，也不是自动关卡。输出契约记录在 [`AGENTS.md`](AGENTS.md) 中；目前没有任何机制强制执行它。
 
+**你带来：** 一个想法以及你实际了解的情况——笔记、文件或 `unknown`。**你得到：** 一份 Markdown 产物，包含 YAML 裁决、背后的提问与证据、最小 MVP、明确的非目标以及下一步。
+
 ## 为什么不直接问 LLM？
 
 - **三道关卡，而不是一个提示词。** [CRITIC](CRITIC.md) 点名致命假设（kill assumption）——如果该假设为假，想法就失去存在理由——并在假设被确认时提前停止。[ARCHITECT](ARCHITECT.md) 裁剪出可逆的 MVP；[SCORECARD](SCORECARD.md) 写下裁决。
@@ -36,7 +38,23 @@ Idea Gatekeeper 是一个不依赖特定 harness、纯 Markdown 的预检技能�
 
 ## 快速开始
 
-Idea Gatekeeper 是纯 Markdown：没有运行时、包或构建步骤。克隆仓库（或下载它），然后在包含该仓库的文件夹中将其安装为 OpenCode 技能：
+Idea Gatekeeper 是纯 Markdown：没有运行时、包或构建步骤。
+
+**最快路径（无需安装）：** 在任何能读取 URL 的代理中，粘贴以下提示词并替换最后一行：
+
+```text
+回答前请阅读这四个文件：
+https://raw.githubusercontent.com/MrErov/idea-gatekeeper/main/SKILL.md
+https://raw.githubusercontent.com/MrErov/idea-gatekeeper/main/CRITIC.md
+https://raw.githubusercontent.com/MrErov/idea-gatekeeper/main/ARCHITECT.md
+https://raw.githubusercontent.com/MrErov/idea-gatekeeper/main/SCORECARD.md
+
+然后将 Idea Gatekeeper 应用于这个想法：<你的想法>
+```
+
+如果你的代理无法读取 URL，请克隆仓库或将四个文件粘贴到上下文中。各模式的现成提示词见 [`templates/prompts.md`](templates/prompts.md)。
+
+要将其安装为 OpenCode 技能，请克隆仓库（或下载它），然后从包含它的文件夹中执行：
 
 ```bash
 git clone https://github.com/MrErov/idea-gatekeeper.git
@@ -74,6 +92,12 @@ cp -r idea-gatekeeper ~/.config/opencode/skills/idea-gatekeeper
 
 ## 实际效果
 
+| 示例 | 模式 | 裁决 | 证据 | 说明了什么 |
+| --- | --- | --- | --- | --- |
+| [`001-business`](examples/001-business/idea.md) | `business` | `PIVOT` | `assumptions` | 仅有假设的证据会把裁决限制为 `PIVOT` |
+| [`002-repo`](examples/002-repo/idea.md) | `repo` | `APPROVED` | `partial` | 只读检查仓库并复用现有代码 |
+| [`003-hackathon`](examples/003-hackathon/idea.md) | `business`、快速通道 | `PIVOT` | `assumptions` | 致命假设被确认后，在第 2 个问题提前结束 |
+
 [`examples/001-business/`](examples/001-business/idea.md) 是对虚构商业想法 LatePay 的完整演练（名称和数字均为示例）。它的评估开头如下：
 
 ```yaml
@@ -96,7 +120,7 @@ evidence_level: assumptions
   <img src="readme/assets/workflow.svg" width="100%" alt="工作流：CRITIC（致命假设）、ARCHITECT（MVP 和非目标）、SCORECARD（YAML 裁决）以及产物 specs/idea-eval.md。如果 CRITIC 确认致命假设，会以 REJECTED 或 PIVOT 提前停止。">
 </p>
 
-主路径是 **CRITIC → ARCHITECT → SCORECARD → 产物**。CRITIC 陈述致命假设并一次问一个问题，最多 5 个（快速通道 3 个）；如果致命假设在第 1 或第 2 个问题中被确认，就提前停止并提议 `REJECTED` 或 `PIVOT`。ARCHITECT 随后定义最小 MVP、最小实验、新增活动部件最少的栈，以及强制的 **不构建清单**。SCORECARD 写入带 YAML frontmatter 的产物；裁决只来自 frontmatter，正文负责解释。
+主路径是 **CRITIC → ARCHITECT → SCORECARD → 产物**。CRITIC 陈述致命假设并一次问一个问题，最多 5 个（快速通道 3 个）；如果致命假设在第 1 或第 2 个问题中被确认，就提前停止并提议 `REJECTED` 或 `PIVOT`。提前结束仍会输出完整产物，未回答的问题记录为开放风险。ARCHITECT 随后定义最小 MVP、最小实验、新增活动部件最少的栈，以及强制的 **不构建清单**。SCORECARD 写入带 YAML frontmatter 的产物；裁决只来自 frontmatter，正文负责解释。
 
 ## 裁决与证据
 
@@ -106,7 +130,11 @@ evidence_level: assumptions
 | `PIVOT` | 问题可能真实，但方法、范围或证据不足；当证据只有假设时这是最高裁决 | 运行最小实验，然后重新评估 |
 | `REJECTED` | 致命假设被确认、没有令人信服的问题，或更简单的替代方案已经解决 | 不要构建；只有新证据出现时才重新打开 |
 
-`viability_score`（1–10）衡量假设成立时的潜力，不是置信度；`evidence_level`（`assumptions` | `partial` | `validated`）记录评估背后的真实世界证据。完整规则见 [`SCORECARD.md`](SCORECARD.md)。
+`viability_score`（1–10）衡量假设成立时的潜力，不是置信度；`evidence_level` 记录评估背后的真实世界证据。完整规则见 [`SCORECARD.md`](SCORECARD.md)。
+
+- `assumptions`：仅基于想法文本或信念；没有外部证据。
+- `partial`：有一些真实信号（个人经验、仓库文件或 issue、少数用户、观察到的支出），但仍有关键缺口。
+- `validated`：意见之外的真实世界证据（访谈、实测使用、仓库指标、付款或承诺）。
 
 ## 产物契约
 

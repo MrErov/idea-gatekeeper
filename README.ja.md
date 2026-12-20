@@ -24,6 +24,8 @@ Idea Gatekeeper は、ハーネスに依存せず、Markdown だけで書かれ�
 
 **ステータス: alpha `0.1.0`。** 小さな個人向けスキルであり、ホスト型サービスでも自動ゲートでもありません。出力契約は [`AGENTS.md`](AGENTS.md) に文書化されていますが、現時点でそれを強制する仕組みはありません。
 
+**持ち込むもの:** アイデアと、それについて実際に分かっていること（メモ、ファイル、または `unknown`）。**得られるもの:** YAML 判定、その根拠となる質問とエビデンス、最小 MVP、明示的な非目標、次のステップを含む Markdown 成果物。
+
 ## LLM にそのまま聞くのではなく、これを使う理由
 
 - **1 つのプロンプトではなく、3 つのゲート。** [CRITIC](CRITIC.md) はキル前提（kill assumption）——これが誤っているとアイデアの存在理由がなくなる前提——を明示し、確認できた時点で早めに停止します。[ARCHITECT](ARCHITECT.md) は元に戻せる MVP まで削り、[SCORECARD](SCORECARD.md) が判定を書きます。
@@ -36,7 +38,23 @@ Idea Gatekeeper は、ハーネスに依存せず、Markdown だけで書かれ�
 
 ## クイックスタート
 
-Idea Gatekeeper はプレーンな Markdown です。ランタイム、パッケージ、ビルド手順はありません。リポジトリをクローン（またはダウンロード）し、そのフォルダを含む場所から OpenCode スキルとしてインストールします:
+Idea Gatekeeper はプレーンな Markdown です。ランタイム、パッケージ、ビルド手順はありません。
+
+**最速の方法（インストール不要）:** URL を読めるエージェントなら、次のプロンプトを貼り、最後の行を置き換えます:
+
+```text
+回答する前に次の 4 ファイルを読んでください:
+https://raw.githubusercontent.com/MrErov/idea-gatekeeper/main/SKILL.md
+https://raw.githubusercontent.com/MrErov/idea-gatekeeper/main/CRITIC.md
+https://raw.githubusercontent.com/MrErov/idea-gatekeeper/main/ARCHITECT.md
+https://raw.githubusercontent.com/MrErov/idea-gatekeeper/main/SCORECARD.md
+
+その後、このアイデアに Idea Gatekeeper を適用してください: <あなたのアイデア>
+```
+
+エージェントが URL を読めない場合は、リポジトリをクローンするか、4 ファイルをコンテキストに貼り付けてください。モード別のすぐ使えるプロンプトは [`templates/prompts.md`](templates/prompts.md) にあります。
+
+OpenCode スキルとしてインストールするには、リポジトリをクローン（またはダウンロード）し、そのフォルダから:
 
 ```bash
 git clone https://github.com/MrErov/idea-gatekeeper.git
@@ -74,6 +92,12 @@ cp -r idea-gatekeeper ~/.config/opencode/skills/idea-gatekeeper
 
 ## 実際の例
 
+| 例 | モード | 判定 | エビデンス | 示すもの |
+| --- | --- | --- | --- | --- |
+| [`001-business`](examples/001-business/idea.md) | `business` | `PIVOT` | `assumptions` | 前提のみのエビデンスでは判定が `PIVOT` に制限される |
+| [`002-repo`](examples/002-repo/idea.md) | `repo` | `APPROVED` | `partial` | リポジトリの読み取り専用調査と既存コードの再利用 |
+| [`003-hackathon`](examples/003-hackathon/idea.md) | `business`、ファストパス | `PIVOT` | `assumptions` | キル前提が確認され、質問 2 で早期終了 |
+
 [`examples/001-business/`](examples/001-business/idea.md) は、架空のビジネスアイデア LatePay の完全なドライランです（名前と数字は例示）。評価は次のように始まります:
 
 ```yaml
@@ -96,7 +120,7 @@ evidence_level: assumptions
   <img src="readme/assets/workflow.svg" width="100%" alt="ワークフロー: CRITIC（キル前提）、ARCHITECT（MVP と非目標）、SCORECARD（YAML 判定）、成果物 specs/idea-eval.md。CRITIC がキル前提を確認すると、REJECTED または PIVOT で早めに停止します。">
 </p>
 
-メインの流れは **CRITIC → ARCHITECT → SCORECARD → 成果物** です。CRITIC はキル前提を示し、1 回に 1 つずつ質問します（最大 5 問、ファストパスでは 3 問）。質問 1 または 2 でキル前提が確認されたら早めに停止し、`REJECTED` または `PIVOT` を提案します。次に ARCHITECT が最小 MVP、最小の実験、新しい可動部が最も少ないスタック、必須の **作らないもの** リストを定義します。SCORECARD は YAML フロントマター付きで成果物を書き、判定はフロントマターのみから決まり、散文がそれを説明します。
+メインの流れは **CRITIC → ARCHITECT → SCORECARD → 成果物** です。CRITIC はキル前提を示し、1 回に 1 つずつ質問します（最大 5 問、ファストパスでは 3 問）。質問 1 または 2 でキル前提が確認されたら早めに停止し、`REJECTED` または `PIVOT` を提案します。早期終了でも完全な成果物を出力し、未回答の質問はオープンリスクとして記録します。次に ARCHITECT が最小 MVP、最小の実験、新しい可動部が最も少ないスタック、必須の **作らないもの** リストを定義します。SCORECARD は YAML フロントマター付きで成果物を書き、判定はフロントマターのみから決まり、散文がそれを説明します。
 
 ## 判定とエビデンス
 
@@ -106,7 +130,11 @@ evidence_level: assumptions
 | `PIVOT` | 問題は実在するかもしれないが、アプローチ、スコープ、エビデンスが不十分。エビデンスが前提のみの場合の最大判定 | 最小の実験を行い、再評価する |
 | `REJECTED` | キル前提が確認された、説得力のある問題がない、またはより単純な代替手段が既に解決している | 作らない。新しいエビデンスがある場合のみ再開 |
 
-`viability_score`（1–10）は前提が正しい場合の可能性を測るもので、確信度ではありません。`evidence_level`（`assumptions` | `partial` | `validated`）は評価を支える実世界のエビデンスを記録します。完全なルールは [`SCORECARD.md`](SCORECARD.md) にあります。
+`viability_score`（1–10）は前提が正しい場合の可能性を測るもので、確信度ではありません。`evidence_level` は評価を支える実世界のエビデンスを記録します。完全なルールは [`SCORECARD.md`](SCORECARD.md) にあります。
+
+- `assumptions`: アイデアの文面または信念のみ。外部エビデンスなし。
+- `partial`: 何らかの実シグナル（個人の経験、リポジトリのファイルや issue、少数のユーザー、観察された支出）があるが、重要なギャップが残る。
+- `validated`: 意見以外の実世界のエビデンス（インタビュー、測定された利用、リポジトリの指標、支払いまたはコミットメント）。
 
 ## 成果物の契約
 

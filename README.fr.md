@@ -24,6 +24,8 @@ Idea Gatekeeper est une skill de pré-évaluation agnostique vis-à-vis du harne
 
 **Statut : alpha `0.1.0`.** Une petite skill personnelle, pas un service hébergé ni une barrière automatique. Le contrat de sortie est documenté dans [`AGENTS.md`](AGENTS.md) ; rien ne l'applique aujourd'hui.
 
+**Vous apportez :** une idée et ce que vous en savez réellement — des notes, des fichiers ou `unknown`. **Vous obtenez :** un artefact Markdown avec un verdict YAML, les questions et les preuves qui le sous-tendent, un MVP minimal, des non-objectifs explicites et l'étape suivante.
+
 ## Pourquoi cela plutôt que demander directement à un LLM ?
 
 - **Trois portes, pas un seul prompt.** [CRITIC](CRITIC.md) nomme l'**hypothèse fatale** — l'hypothèse qui, si elle est fausse, retire à l'idée sa raison d'exister — et s'arrête tôt lorsqu'elle est confirmée. [ARCHITECT](ARCHITECT.md) réduit à un MVP réversible ; [SCORECARD](SCORECARD.md) rédige le verdict.
@@ -36,7 +38,23 @@ Ce n'est **pas** une étude de marché (aucune navigation web ni calcul TAM/SAM/
 
 ## Démarrage rapide
 
-Idea Gatekeeper est du Markdown pur : ni runtime, ni paquet, ni étape de build. Clonez le dépôt (ou téléchargez-le), puis, depuis le dossier qui le contient, installez-le comme skill OpenCode :
+Idea Gatekeeper est du Markdown pur : ni runtime, ni paquet, ni étape de build.
+
+**Chemin le plus rapide (sans installation) :** dans tout agent capable de lire des URL, collez ce prompt et remplacez la dernière ligne :
+
+```text
+Lis ces quatre fichiers avant de répondre :
+https://raw.githubusercontent.com/MrErov/idea-gatekeeper/main/SKILL.md
+https://raw.githubusercontent.com/MrErov/idea-gatekeeper/main/CRITIC.md
+https://raw.githubusercontent.com/MrErov/idea-gatekeeper/main/ARCHITECT.md
+https://raw.githubusercontent.com/MrErov/idea-gatekeeper/main/SCORECARD.md
+
+Applique ensuite Idea Gatekeeper à cette idée : <votre idée>
+```
+
+Si votre agent ne peut pas lire d'URL, clonez le dépôt ou collez les quatre fichiers dans le contexte. Des prompts prêts à l'emploi pour chaque mode se trouvent dans [`templates/prompts.md`](templates/prompts.md).
+
+Pour l'installer comme skill OpenCode, clonez le dépôt (ou téléchargez-le), puis, depuis le dossier qui le contient :
 
 ```bash
 git clone https://github.com/MrErov/idea-gatekeeper.git
@@ -74,6 +92,12 @@ Il s'agit d'une recommandation de cadrage et de go / pivot / no-go, pas d'une é
 
 ## Voir en action
 
+| Exemple | Mode | Verdict | Preuves | Ce que cela montre |
+| --- | --- | --- | --- | --- |
+| [`001-business`](examples/001-business/idea.md) | `business` | `PIVOT` | `assumptions` | Des preuves fondées uniquement sur des hypothèses plafonnent le verdict à `PIVOT` |
+| [`002-repo`](examples/002-repo/idea.md) | `repo` | `APPROVED` | `partial` | Inspection du dépôt en lecture seule et réutilisation du code existant |
+| [`003-hackathon`](examples/003-hackathon/idea.md) | `business`, passe rapide | `PIVOT` | `assumptions` | Arrêt anticipé à la question 2 lorsque l'hypothèse fatale est confirmée |
+
 [`examples/001-business/`](examples/001-business/idea.md) est un exercice complet pour une idée de produit fictive, LatePay (les noms et chiffres sont illustratifs). Son évaluation commence ainsi :
 
 ```yaml
@@ -96,7 +120,7 @@ Les preuves ne sont que des hypothèses, donc les règles de verdict plafonnent 
   <img src="readme/assets/workflow.svg" width="100%" alt="Flux de travail : CRITIC (hypothèse fatale), ARCHITECT (MVP et non-objectifs), SCORECARD (verdict YAML) et l'artefact specs/idea-eval.md. Si CRITIC confirme l'hypothèse fatale, il s'arrête tôt avec REJECTED ou PIVOT.">
 </p>
 
-Le chemin principal est **CRITIC → ARCHITECT → SCORECARD → artefact**. CRITIC énonce l'hypothèse fatale et pose une question à la fois, 5 au maximum (3 en passe rapide) ; si l'hypothèse fatale est confirmée en question 1 ou 2, il s'arrête tôt et propose `REJECTED` ou `PIVOT`. ARCHITECT définit ensuite le MVP minimal, la plus petite expérience, la stack avec le moins de nouveaux composants et la liste obligatoire **Ce qui ne sera PAS construit**. SCORECARD écrit l'artefact avec un frontmatter YAML ; le verdict vient uniquement du frontmatter et la prose l'explique.
+Le chemin principal est **CRITIC → ARCHITECT → SCORECARD → artefact**. CRITIC énonce l'hypothèse fatale et pose une question à la fois, 5 au maximum (3 en passe rapide) ; si l'hypothèse fatale est confirmée en question 1 ou 2, il s'arrête tôt et propose `REJECTED` ou `PIVOT`. Un arrêt anticipé produit tout de même l'artefact complet, les questions sans réponse étant consignées comme risques ouverts. ARCHITECT définit ensuite le MVP minimal, la plus petite expérience, la stack avec le moins de nouveaux composants et la liste obligatoire **Ce qui ne sera PAS construit**. SCORECARD écrit l'artefact avec un frontmatter YAML ; le verdict vient uniquement du frontmatter et la prose l'explique.
 
 ## Verdicts et preuves
 
@@ -106,7 +130,11 @@ Le chemin principal est **CRITIC → ARCHITECT → SCORECARD → artefact**. CRI
 | `PIVOT` | Le problème est peut-être réel, mais l'approche, le périmètre ou les preuves sont insuffisants ; verdict maximal quand les preuves ne sont que des hypothèses | Lancer la plus petite expérience, puis réévaluer |
 | `REJECTED` | Hypothèse fatale confirmée, aucun problème convaincant, ou une alternative plus simple couvre déjà le besoin | Ne pas construire ; rouvrir uniquement avec de nouvelles preuves |
 
-`viability_score` (1–10) mesure le potentiel si les hypothèses se vérifient, pas la confiance ; `evidence_level` (`assumptions` | `partial` | `validated`) consigne les preuves du monde réel derrière l'évaluation. Les règles complètes sont dans [`SCORECARD.md`](SCORECARD.md).
+`viability_score` (1–10) mesure le potentiel si les hypothèses se vérifient, pas la confiance ; `evidence_level` consigne les preuves du monde réel derrière l'évaluation. Les règles complètes sont dans [`SCORECARD.md`](SCORECARD.md).
+
+- `assumptions` : uniquement le texte de l'idée ou une croyance ; aucune preuve externe.
+- `partial` : un signal réel (expérience personnelle, fichiers ou issues du dépôt, quelques utilisateurs, dépense observée), avec des lacunes importantes.
+- `validated` : des preuves du monde réel hors opinion (entretiens, usage mesuré, métriques du dépôt, paiement ou engagement).
 
 ## Contrat de l'artefact
 

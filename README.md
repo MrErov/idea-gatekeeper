@@ -24,6 +24,8 @@ Idea Gatekeeper is a harness-agnostic, pure-Markdown pre-flight skill. It evalua
 
 **Status: alpha `0.1.0`.** A small personal skill, not a hosted service or automatic gate. The output contract is documented in [`AGENTS.md`](AGENTS.md); nothing enforces it today.
 
+**You bring:** an idea and what you actually know about it — notes, files, or `unknown`. **You get:** a Markdown artifact with a YAML verdict, the questions and evidence behind it, a minimum MVP, explicit non-goals, and the next step.
+
 ## Why this instead of just asking an LLM?
 
 - **Three gates, not one prompt.** [CRITIC](CRITIC.md) names the kill assumption — the assumption that, if false, removes the idea's reason to exist — and stops early when it is confirmed. [ARCHITECT](ARCHITECT.md) cuts to a reversible MVP; [SCORECARD](SCORECARD.md) writes the verdict.
@@ -36,7 +38,23 @@ It is **not** market research (no web browsing or TAM/SAM/SOM), **not** a spec o
 
 ## Quick start
 
-Idea Gatekeeper is plain Markdown: no runtime, package, or build step. Clone the repository (or download it), then from the folder that contains it, install it as an OpenCode skill:
+Idea Gatekeeper is plain Markdown: no runtime, package, or build step.
+
+**Fastest path (no install):** in any agent that can read URLs, paste this prompt and replace the last line:
+
+```text
+Read these four files before answering:
+https://raw.githubusercontent.com/MrErov/idea-gatekeeper/main/SKILL.md
+https://raw.githubusercontent.com/MrErov/idea-gatekeeper/main/CRITIC.md
+https://raw.githubusercontent.com/MrErov/idea-gatekeeper/main/ARCHITECT.md
+https://raw.githubusercontent.com/MrErov/idea-gatekeeper/main/SCORECARD.md
+
+Then apply Idea Gatekeeper to this idea: <your idea>
+```
+
+If your agent cannot read URLs, clone the repository or paste the four files into context. Ready-made prompts for each mode are in [`templates/prompts.md`](templates/prompts.md).
+
+To install it as an OpenCode skill, clone the repository (or download it), then from the folder that contains it:
 
 ```bash
 git clone https://github.com/MrErov/idea-gatekeeper.git
@@ -74,6 +92,12 @@ This is a scoping and go/no-go recommendation, not market research or a guarante
 
 ## See it work
 
+| Example | Mode | Verdict | Evidence | What it shows |
+| --- | --- | --- | --- | --- |
+| [`001-business`](examples/001-business/idea.md) | `business` | `PIVOT` | `assumptions` | Assumptions-only evidence caps the verdict at `PIVOT` |
+| [`002-repo`](examples/002-repo/idea.md) | `repo` | `APPROVED` | `partial` | Read-only repository inspection and reuse of existing code |
+| [`003-hackathon`](examples/003-hackathon/idea.md) | `business`, fast pass | `PIVOT` | `assumptions` | Early exit at question 2 when the kill assumption is confirmed |
+
 [`examples/001-business/`](examples/001-business/idea.md) is a complete dry run for a fictional business idea, LatePay (names and numbers are illustrative). Its evaluation starts with:
 
 ```yaml
@@ -96,7 +120,7 @@ The evidence is only assumptions, so the verdict rules cap the result at `PIVOT`
   <img src="readme/assets/workflow.svg" width="100%" alt="Workflow: CRITIC (kill assumption), ARCHITECT (MVP and non-goals), SCORECARD (YAML verdict), and the artifact specs/idea-eval.md. If CRITIC confirms the kill assumption, it stops early with REJECTED or PIVOT.">
 </p>
 
-The main path is **CRITIC → ARCHITECT → SCORECARD → artifact**. CRITIC states the kill assumption and asks one question at a time, at most 5 (3 in fast pass); if the kill assumption is confirmed in question 1 or 2, it stops early and proposes `REJECTED` or `PIVOT`. ARCHITECT then defines the minimum MVP, the smallest experiment, the stack with the fewest new moving parts, and the mandatory **What will NOT be built** list. SCORECARD writes the artifact with YAML frontmatter; the verdict comes from the frontmatter only, and prose explains it.
+The main path is **CRITIC → ARCHITECT → SCORECARD → artifact**. CRITIC states the kill assumption and asks one question at a time, at most 5 (3 in fast pass); if the kill assumption is confirmed in question 1 or 2, it stops early and proposes `REJECTED` or `PIVOT`. An early exit still emits the complete artifact, with unanswered questions as open risks. ARCHITECT then defines the minimum MVP, the smallest experiment, the stack with the fewest new moving parts, and the mandatory **What will NOT be built** list. SCORECARD writes the artifact with YAML frontmatter; the verdict comes from the frontmatter only, and prose explains it.
 
 ## Verdicts and evidence
 
@@ -106,7 +130,11 @@ The main path is **CRITIC → ARCHITECT → SCORECARD → artifact**. CRITIC sta
 | `PIVOT` | Problem may be real, but the approach, scope, or evidence is insufficient; the maximum verdict when evidence is only assumptions | Run the smallest experiment, then re-evaluate |
 | `REJECTED` | Kill assumption confirmed, no compelling problem, or a simpler alternative already covers it | Do not build; reopen only with new evidence |
 
-`viability_score` (1–10) measures potential if the assumptions hold, not confidence; `evidence_level` (`assumptions` | `partial` | `validated`) records the real-world evidence behind the evaluation. Full rules are in [`SCORECARD.md`](SCORECARD.md).
+`viability_score` (1–10) measures potential if the assumptions hold, not confidence; `evidence_level` records the real-world evidence behind the evaluation. Full rules are in [`SCORECARD.md`](SCORECARD.md).
+
+- `assumptions`: only the idea text or belief; no external evidence.
+- `partial`: some real signal (personal experience, repo files or issues, a few users, observed spend), with key gaps remaining.
+- `validated`: real-world evidence outside opinion (interviews, measured usage, repository metrics, payment or commitment).
 
 ## Artifact contract
 

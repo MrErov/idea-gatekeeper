@@ -24,6 +24,8 @@ Idea Gatekeeper es una skill de pre-evaluación, agnóstica al harness y escrita
 
 **Estado: alpha `0.1.0`.** Una skill personal pequeña, no un servicio alojado ni una compuerta automática. El contrato de salida está documentado en [`AGENTS.md`](AGENTS.md); hoy nada lo hace cumplir.
 
+**Tú traes:** una idea y lo que realmente sabes de ella: notas, archivos o `unknown`. **Recibes:** un artefacto Markdown con veredicto YAML, las preguntas y la evidencia que lo sustentan, un MVP mínimo, no-objetivos explícitos y el siguiente paso.
+
 ## ¿Por qué esto en lugar de preguntarle a un LLM?
 
 - **Tres compuertas, no un solo prompt.** [CRITIC](CRITIC.md) nombra la suposición letal — la suposición que, si es falsa, elimina la razón de existir de la idea — y se detiene temprano cuando se confirma. [ARCHITECT](ARCHITECT.md) recorta hasta un MVP reversible; [SCORECARD](SCORECARD.md) escribe el veredicto.
@@ -36,7 +38,23 @@ Idea Gatekeeper es una skill de pre-evaluación, agnóstica al harness y escrita
 
 ## Inicio rápido
 
-Idea Gatekeeper es Markdown puro: sin runtime, paquetes ni paso de compilación. Clona el repositorio (o descárgalo) y, desde la carpeta que lo contiene, instálalo como skill de OpenCode:
+Idea Gatekeeper es Markdown puro: sin runtime, paquetes ni paso de compilación.
+
+**Ruta más rápida (sin instalar):** en cualquier agente que pueda leer URLs, pega este prompt y reemplaza la última línea:
+
+```text
+Lee estos cuatro archivos antes de responder:
+https://raw.githubusercontent.com/MrErov/idea-gatekeeper/main/SKILL.md
+https://raw.githubusercontent.com/MrErov/idea-gatekeeper/main/CRITIC.md
+https://raw.githubusercontent.com/MrErov/idea-gatekeeper/main/ARCHITECT.md
+https://raw.githubusercontent.com/MrErov/idea-gatekeeper/main/SCORECARD.md
+
+Luego aplica Idea Gatekeeper a esta idea: <tu idea>
+```
+
+Si tu agente no puede leer URLs, clona el repositorio o pega los cuatro archivos en el contexto. Hay prompts listos para cada modo en [`templates/prompts.md`](templates/prompts.md).
+
+Para instalarlo como skill de OpenCode, clona el repositorio (o descárgalo) y, desde la carpeta que lo contiene:
 
 ```bash
 git clone https://github.com/MrErov/idea-gatekeeper.git
@@ -74,6 +92,12 @@ Esto es una recomendación de alcance y de seguir / pivotar / no construir, no i
 
 ## Míralo en acción
 
+| Ejemplo | Modo | Veredicto | Evidencia | Qué demuestra |
+| --- | --- | --- | --- | --- |
+| [`001-business`](examples/001-business/idea.md) | `business` | `PIVOT` | `assumptions` | La evidencia basada solo en suposiciones limita el veredicto a `PIVOT` |
+| [`002-repo`](examples/002-repo/idea.md) | `repo` | `APPROVED` | `partial` | Inspección del repositorio en solo lectura y reutilización de código existente |
+| [`003-hackathon`](examples/003-hackathon/idea.md) | `business`, pase rápido | `PIVOT` | `assumptions` | Salida temprana en la pregunta 2 al confirmarse la suposición letal |
+
 [`examples/001-business/`](examples/001-business/idea.md) es un ejercicio completo para una idea de negocio ficticia, LatePay (los nombres y números son ilustrativos). Su evaluación empieza así:
 
 ```yaml
@@ -96,7 +120,7 @@ La evidencia son solo suposiciones, así que las reglas del veredicto limitan el
   <img src="readme/assets/workflow.svg" width="100%" alt="Flujo: CRITIC (suposición letal), ARCHITECT (MVP y no-objetivos), SCORECARD (veredicto YAML) y el artefacto specs/idea-eval.md. Si CRITIC confirma la suposición letal, se detiene temprano con REJECTED o PIVOT.">
 </p>
 
-El camino principal es **CRITIC → ARCHITECT → SCORECARD → artefacto**. CRITIC plantea la suposición letal y hace una pregunta a la vez, como máximo 5 (3 en el pase rápido); si la suposición letal se confirma en la pregunta 1 o 2, se detiene temprano y propone `REJECTED` o `PIVOT`. Después ARCHITECT define el MVP mínimo, el experimento más pequeño, el stack con la menor cantidad de piezas nuevas y la lista obligatoria de **lo que NO se va a construir**. SCORECARD escribe el artefacto con el frontmatter YAML; el veredicto sale únicamente del frontmatter y la prosa lo explica.
+El camino principal es **CRITIC → ARCHITECT → SCORECARD → artefacto**. CRITIC plantea la suposición letal y hace una pregunta a la vez, como máximo 5 (3 en el pase rápido); si la suposición letal se confirma en la pregunta 1 o 2, se detiene temprano y propone `REJECTED` o `PIVOT`. Una salida temprana igualmente emite el artefacto completo, con las preguntas sin responder como riesgos abiertos. Después ARCHITECT define el MVP mínimo, el experimento más pequeño, el stack con la menor cantidad de piezas nuevas y la lista obligatoria de **lo que NO se va a construir**. SCORECARD escribe el artefacto con el frontmatter YAML; el veredicto sale únicamente del frontmatter y la prosa lo explica.
 
 ## Veredictos y evidencia
 
@@ -106,7 +130,11 @@ El camino principal es **CRITIC → ARCHITECT → SCORECARD → artefacto**. CRI
 | `PIVOT` | El problema puede ser real, pero el enfoque, el alcance o la evidencia son insuficientes; es el veredicto máximo cuando la evidencia son solo suposiciones | Ejecutar el experimento más pequeño y volver a evaluar |
 | `REJECTED` | Suposición letal confirmada, ningún problema convincente o una alternativa más simple ya lo cubre | No construir; reabrir solo con nueva evidencia |
 
-`viability_score` (1–10) mide el potencial si las suposiciones se cumplen, no la confianza; `evidence_level` (`assumptions` | `partial` | `validated`) registra la evidencia del mundo real detrás de la evaluación. Las reglas completas están en [`SCORECARD.md`](SCORECARD.md).
+`viability_score` (1–10) mide el potencial si las suposiciones se cumplen, no la confianza; `evidence_level` registra la evidencia del mundo real detrás de la evaluación. Las reglas completas están en [`SCORECARD.md`](SCORECARD.md).
+
+- `assumptions`: solo el texto de la idea o una creencia; sin evidencia externa.
+- `partial`: alguna señal real (experiencia personal, archivos o issues del repositorio, unos pocos usuarios, gasto observado), con brechas clave pendientes.
+- `validated`: evidencia del mundo real fuera de la opinión (entrevistas, uso medido, métricas del repositorio, pago o compromiso).
 
 ## Contrato del artefacto
 

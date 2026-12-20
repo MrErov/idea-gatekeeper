@@ -24,6 +24,8 @@ Idea Gatekeeper é uma skill de pré-avaliação agnóstica em relação ao harn
 
 **Status: alpha `0.1.0`.** Uma skill pessoal pequena, não um serviço hospedado nem um portão automático. O contrato de saída está documentado em [`AGENTS.md`](AGENTS.md); nada o aplica hoje.
 
+**Você traz:** uma ideia e o que você realmente sabe sobre ela: notas, arquivos ou `unknown`. **Você recebe:** um artefato Markdown com veredito YAML, as perguntas e evidências por trás dele, um MVP mínimo, não-objetivos explícitos e o próximo passo.
+
 ## Por que usar isto em vez de apenas perguntar a um LLM?
 
 - **Três portões, não um prompt.** [CRITIC](CRITIC.md) nomeia a suposição letal — a suposição que, se falsa, remove a razão de existir da ideia — e para cedo quando ela é confirmada. [ARCHITECT](ARCHITECT.md) corta até um MVP reversível; [SCORECARD](SCORECARD.md) escreve o veredito.
@@ -36,7 +38,23 @@ Idea Gatekeeper é uma skill de pré-avaliação agnóstica em relação ao harn
 
 ## Início rápido
 
-Idea Gatekeeper é Markdown puro: sem runtime, pacote ou etapa de build. Clone o repositório (ou baixe-o) e, a partir da pasta que o contém, instale-o como skill do OpenCode:
+Idea Gatekeeper é Markdown puro: sem runtime, pacote ou etapa de build.
+
+**Caminho mais rápido (sem instalar):** em qualquer agente que consiga ler URLs, cole este prompt e substitua a última linha:
+
+```text
+Leia estes quatro arquivos antes de responder:
+https://raw.githubusercontent.com/MrErov/idea-gatekeeper/main/SKILL.md
+https://raw.githubusercontent.com/MrErov/idea-gatekeeper/main/CRITIC.md
+https://raw.githubusercontent.com/MrErov/idea-gatekeeper/main/ARCHITECT.md
+https://raw.githubusercontent.com/MrErov/idea-gatekeeper/main/SCORECARD.md
+
+Depois aplique o Idea Gatekeeper a esta ideia: <sua ideia>
+```
+
+Se o seu agente não conseguir ler URLs, clone o repositório ou cole os quatro arquivos no contexto. Há prompts prontos para cada modo em [`templates/prompts.md`](templates/prompts.md).
+
+Para instalá-lo como skill do OpenCode, clone o repositório (ou baixe-o) e, a partir da pasta que o contém:
 
 ```bash
 git clone https://github.com/MrErov/idea-gatekeeper.git
@@ -74,6 +92,12 @@ Esta é uma recomendação de escopo e de seguir / pivotar / não construir, nã
 
 ## Veja funcionando
 
+| Exemplo | Modo | Veredito | Evidência | O que demonstra |
+| --- | --- | --- | --- | --- |
+| [`001-business`](examples/001-business/idea.md) | `business` | `PIVOT` | `assumptions` | Evidência baseada apenas em suposições limita o veredito a `PIVOT` |
+| [`002-repo`](examples/002-repo/idea.md) | `repo` | `APPROVED` | `partial` | Inspeção do repositório em somente leitura e reutilização de código existente |
+| [`003-hackathon`](examples/003-hackathon/idea.md) | `business`, passe rápido | `PIVOT` | `assumptions` | Saída antecipada na pergunta 2 quando a suposição letal é confirmada |
+
 [`examples/001-business/`](examples/001-business/idea.md) é um exercício completo para uma ideia de negócio fictícia, LatePay (nomes e números são ilustrativos). Sua avaliação começa assim:
 
 ```yaml
@@ -96,7 +120,7 @@ A evidência é apenas de suposições, então as regras de veredito limitam o r
   <img src="readme/assets/workflow.svg" width="100%" alt="Fluxo: CRITIC (suposição letal), ARCHITECT (MVP e não-objetivos), SCORECARD (veredito YAML) e o artefato specs/idea-eval.md. Se o CRITIC confirmar a suposição letal, ele para cedo com REJECTED ou PIVOT.">
 </p>
 
-O caminho principal é **CRITIC → ARCHITECT → SCORECARD → artefato**. O CRITIC declara a suposição letal e faz uma pergunta por vez, no máximo 5 (3 no passe rápido); se a suposição letal for confirmada na pergunta 1 ou 2, ele para cedo e propõe `REJECTED` ou `PIVOT`. O ARCHITECT então define o MVP mínimo, o menor experimento, a stack com menos peças novas e a lista obrigatória de **o que NÃO será construído**. O SCORECARD escreve o artefato com frontmatter YAML; o veredito vem apenas do frontmatter e a prosa o explica.
+O caminho principal é **CRITIC → ARCHITECT → SCORECARD → artefato**. O CRITIC declara a suposição letal e faz uma pergunta por vez, no máximo 5 (3 no passe rápido); se a suposição letal for confirmada na pergunta 1 ou 2, ele para cedo e propõe `REJECTED` ou `PIVOT`. Uma saída antecipada ainda emite o artefato completo, com as perguntas sem resposta registradas como riscos abertos. O ARCHITECT então define o MVP mínimo, o menor experimento, a stack com menos peças novas e a lista obrigatória de **o que NÃO será construído**. O SCORECARD escreve o artefato com frontmatter YAML; o veredito vem apenas do frontmatter e a prosa o explica.
 
 ## Veredictos e evidências
 
@@ -106,7 +130,11 @@ O caminho principal é **CRITIC → ARCHITECT → SCORECARD → artefato**. O CR
 | `PIVOT` | O problema pode ser real, mas a abordagem, o escopo ou a evidência são insuficientes; é o veredito máximo quando a evidência são apenas suposições | Executar o menor experimento e reavaliar |
 | `REJECTED` | Suposição letal confirmada, nenhum problema convincente ou uma alternativa mais simples já resolve | Não construir; reabrir apenas com nova evidência |
 
-`viability_score` (1–10) mede o potencial se as suposições se mantiverem, não a confiança; `evidence_level` (`assumptions` | `partial` | `validated`) registra a evidência do mundo real por trás da avaliação. As regras completas estão em [`SCORECARD.md`](SCORECARD.md).
+`viability_score` (1–10) mede o potencial se as suposições se mantiverem, não a confiança; `evidence_level` registra a evidência do mundo real por trás da avaliação. As regras completas estão em [`SCORECARD.md`](SCORECARD.md).
+
+- `assumptions`: apenas o texto da ideia ou uma crença; sem evidência externa.
+- `partial`: algum sinal real (experiência pessoal, arquivos ou issues do repositório, alguns usuários, gasto observado), com lacunas importantes.
+- `validated`: evidência do mundo real fora da opinião (entrevistas, uso medido, métricas do repositório, pagamento ou compromisso).
 
 ## Contrato do artefato
 

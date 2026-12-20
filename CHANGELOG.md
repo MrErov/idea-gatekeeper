@@ -4,6 +4,7 @@ All notable changes to Idea Gatekeeper are documented in this file.
 
 ## [Unreleased]
 
+- Added a no-install prompt, a one-glance example table, inline evidence-level definitions, and `templates/prompts.md` to all six READMEs.
 - Accept user-provided evidence materials (notes, exports, links, or files) in any mode, state the assumed mode in non-interactive runs, and require the complete artifact on an early exit.
 - `business` mode now asks whether an existing product already solves the problem; added a matching red flag and clarified the `REJECTED` rule for existing solutions.
 - Added Portuguese, French, Japanese, and Simplified Chinese README translations (`README.pt.md`, `README.fr.md`, `README.ja.md`, `README.zh.md`) and a six-language switch row in all READMEs.
